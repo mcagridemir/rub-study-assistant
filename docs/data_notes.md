@@ -3,8 +3,13 @@
 ## Sources
 - Deep Learning (47 PDFs: lecture slides, exercise sheets, solutions)
 - Natural Language Processing with Deep Learning (8 lecture handouts)
+- License: NLP slides are CC BY-SA 4.0 (stated on the last slide of each lecture)
 
 ## Findings from manual inspection
+### Ligatures
+- Extracted: `ﬁxed`, `overﬁtting` (single ligature characters ﬁ/ﬂ instead of f+i, f+l)
+- Impact: a query like "overfitting" would not match these words
+- Fix: Unicode NFKC normalization in `clean_text` (verified: 0 ligatures left)
 
 ### Repeated headers/footers
 - DL (visual footer, but extracted as 2nd line): `Deep Learning – <page> / <total>`
@@ -36,6 +41,7 @@
 
 ### Text per page
 - ~50–80 words per slide (rough estimate from a few pages; to be measured in ingest.py)
+- Measured over 1156 pages: mean 71 words, median 55 (min 3, max 530)
 
 ## Decisions / next steps
 - Text extraction → use PyMuPDF instead of pypdf: preserves spaces in NLP slides
